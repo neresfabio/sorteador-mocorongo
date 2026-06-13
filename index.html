@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configure um sorteio numérico com cenários prontos e acompanhe os resultados em tela cheia.">
+    <meta name="theme-color" content="#14532d">
+    <meta name="application-name" content="Sorteador Mocorongo">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="src/styles/app.css">
+    <title>Sorteador Mocorongo | Mocorongo Tech</title>
+</head>
+
+<body>
+    <main class="container">
+        <section class="screen-config" aria-labelledby="config-titulo">
+            <h1 class="card-header" id="config-titulo">🎲 Configure seu sorteador</h1>
+            <p class="product-signature">Um recurso da Mocorongo Tech</p>
+            <div class="card">
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" placeholder="Título" maxlength="60" required>
+                <label for="subtitulo">Subtítulo</label>
+                <input type="text" id="subtitulo" placeholder="Subtítulo" maxlength="90" required>
+            </div>
+            <div class="card card-temas">
+                <h3 id="temas-titulo">Temas</h3>
+                <div class="temas-grid" role="group" aria-labelledby="temas-titulo">
+                    <button class="bt-tema" type="button" data-theme="padrao" aria-pressed="false">Padrão</button>
+                    <button class="bt-tema" type="button" data-theme="arraial" aria-pressed="false">Arraial</button>
+                    <button class="bt-tema" type="button" data-theme="mae" aria-pressed="false">Mês das Mães</button>
+                    <button class="bt-tema" type="button" data-theme="boas-festas" aria-pressed="false">Boas Festas</button>
+                    <button class="bt-tema" type="button" data-theme="escola" aria-pressed="false">Escola</button>
+                </div>
+            </div>
+            <div class="card ">
+                <h3>Números</h3>
+                <div class="card-numeros" aria-describedby="limites-sorteio">
+                    <div>
+                        <label for="de">De:</label>
+                        <input type="number" id="de" placeholder="De" min="1" max="250" step="1" inputmode="numeric" required>
+                    </div>
+                    <div>
+                        <label for="ate">Até:</label>
+                        <input type="number" id="ate" placeholder="Até" min="1" max="250" step="1" inputmode="numeric" required>
+                    </div>
+                    <div>
+                        <label for="qtd">Quantidade:</label>
+                        <input type="number" id="qtd" placeholder="Quantidade" min="1" max="50" step="1" inputmode="numeric" required>
+                    </div>
+                </div>
+                <p class="field-hint" id="limites-sorteio">Use números de 1 a 250 e sorteie até 50 resultados.</p>
+            </div>
+            <p class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></p>
+            <button class="btn-sortear is-disabled" id="btn-ir-sorteio" type="button" aria-disabled="true">
+                Ir para o sorteio ->
+            </button>
+        </section>
+        <section class="screen-sorteio is-hidden">
+            <button class="btn-voltar" type="button">Voltar</button>
+            <div class="sorteio-header">
+                <h1 class="sorteio-titulo">Arraial</h1>
+                <h2 class="sorteio-subtitulo">RH</h2>
+            </div>
+            <div class="resultado-sorteio">
+                <div class="circulo">
+                    <span class="exibiNumero" role="status" aria-live="polite" aria-atomic="true">0</span>
+                </div>
+                <aside class="historico-sorteio" aria-label="Números sorteados" hidden>
+                    <ol class="historico-lista"></ol>
+                </aside>
+            </div>
+            <button class="bt-comecar" type="button">Começar</button>
+        </section>
+    </main>
+
+    <script src="src/scripts/script.js"></script>
+</body>
+
+</html>
